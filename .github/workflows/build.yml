@@ -15,7 +15,7 @@ concurrency:
 
 env:
   # 内嵌前端来源（App 跟随 dev 打包）
-  BOOK_REF: dev
+  BOOK_REF: 0bc8fdc52ad535241188fba400df1fbad47a744a
 
 jobs:
   # 构建 Nuxt SPA 静态包（内嵌进客户端，页面本地秒开；API/WS 走 MOYU_URL）
@@ -56,18 +56,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: macos-latest
+          - platform: macos-15
             name: macos-arm64
             args: --target aarch64-apple-darwin --bundles app,dmg
-          - platform: macos-latest
+          - platform: macos-15
             name: macos-intel
             args: --target x86_64-apple-darwin --bundles app,dmg
-          - platform: windows-latest
-            name: windows-x64
-            args: --bundles nsis,msi
-          - platform: ubuntu-latest
-            name: linux-x64
-            args: --bundles appimage,deb
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
